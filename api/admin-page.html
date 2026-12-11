@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue Admin | Gupta’s Rental Jewellery</title>
+<link rel="stylesheet" href="/style.css?v=photos">
+</head>
+<body class="admin-page">
+<header class="nav"><a class="brand" href="/">Gupta’s<span>RENTAL JEWELLERY</span></a><nav aria-label="Admin navigation"><a href="/collections.html">View collections</a><form action="/admin/logout" method="post"><button class="nav-contact admin-signout" type="submit">Sign out</button></form></nav></header>
+<main class="admin-wrap">
+<div class="admin-header"><h1>Catalogue admin</h1><button class="cta" id="new-item" type="button">Add jewellery</button></div>
+<p id="admin-status" role="status">Loading jewellery…</p>
+<section id="item-editor" class="admin-editor" aria-labelledby="editor-title" hidden>
+<h2 id="editor-title">Add jewellery</h2>
+<form id="jewellery-form">
+<label>Set name <input name="name" required maxlength="100"></label>
+<label>Collection <input name="category" list="category-options" required maxlength="65"></label>
+<datalist id="category-options"></datalist>
+<label>Description <textarea name="description" rows="4" required maxlength="1000"></textarea></label>
+<fieldset class="admin-image">
+<legend>Jewellery photo</legend>
+<label>Choose from gallery <input id="gallery-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Take photo <input id="camera-photo" type="file" accept="image/*" capture="environment"></label>
+<label>Or use an image address <input name="image" maxlength="1500" aria-describedby="image-hint"></label>
+<p id="image-hint">JPEG, PNG or WebP, up to 4 MB. When editing, keep the existing image address to retain the photo.</p>
+</fieldset>
+<div class="admin-actions"><button type="submit" class="cta">Save jewellery</button><button type="button" class="text-link" id="cancel-editor">Cancel</button></div>
+</form>
+</section>
+<ul class="admin-list" aria-label="Jewellery sets"></ul>
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+<div class="admin-confirm"><h2 id="delete-title">Remove jewellery?</h2><p id="delete-description"></p><div class="admin-actions"><button class="cta" id="confirm-remove" type="button">Remove set</button><button type="button" class="text-link" id="cancel-remove">Cancel</button></div></div>
+</dialog>
+</main>
+<script src="/admin.js?v=photos"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "site",
+  "rewrites": [
+    {
+      "source": "/catalogue-data.js",
+      "destination": "/api/backend?route=catalogue"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/backend?route=admin"
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/api/backend?route=admin"
+    },
+    {
+      "source": "/admin/login",
+      "destination": "/api/backend?route=login"
+    },
+    {
+      "source": "/admin/logout",
+      "destination": "/api/backend?route=logout"
+    },
+    {
+      "source": "/api/admin/image",
+      "destination": "/api/backend?route=image"
+    },
+    {
+      "source": "/api/admin/jewellery",
+      "destination": "/api/backend?route=jewellery"
+    },
+    {
+      "source": "/api/admin/jewellery/:id",
+      "destination": "/api/backend?route=jewellery&id=:id"
+    }
+  ],
+  "functions": {
+    "api/backend.js": {
+      "includeFiles": "api/admin-page.html"
+    }
+  }
+}
